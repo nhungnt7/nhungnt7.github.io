@@ -338,6 +338,109 @@
   font-style: italic;
 }
 
+.social-cost-subtitle {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.social-cost-figure,
+.social-cost-table {
+  margin: 24px 0;
+}
+
+.social-cost-flow,
+.social-cost-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.social-cost-flow {
+  list-style: none;
+  counter-reset: social-cost-step;
+}
+
+.social-cost-flow li,
+.social-cost-stats div {
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #faf7f2;
+}
+
+.social-cost-flow li::before {
+  display: block;
+  color: var(--accent);
+  font-weight: 700;
+  counter-increment: social-cost-step;
+  content: counter(social-cost-step, decimal-leading-zero);
+}
+
+.social-cost-flow span,
+.social-cost-stats span {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.social-cost-stats dt {
+  font-weight: 700;
+}
+
+.social-cost-stats dd {
+  margin: 0;
+}
+
+.social-cost-stats dd strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.85rem;
+  line-height: 1.35;
+}
+
+.social-cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.social-cost-table caption,
+.social-cost-figure figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.social-cost-table caption {
+  margin-bottom: 10px;
+}
+
+.social-cost-table th,
+.social-cost-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.social-cost-table thead,
+.social-cost-table tbody tr:last-child {
+  background: #faf7f2;
+}
+
+.social-cost-table tr > :last-child {
+  text-align: right;
+}
+
+.note-principle > p:only-child {
+  margin: 0;
+}
+
+.note-resources > #social-cost-resources {
+  margin-top: 0;
+  border: 0;
+}
+
 @media (max-width: 680px) {
   .research-note-list {
     grid-template-columns: 1fr;
@@ -356,6 +459,11 @@
   }
 
   .note-concepts {
+    grid-template-columns: 1fr;
+  }
+
+  .social-cost-flow,
+  .social-cost-stats {
     grid-template-columns: 1fr;
   }
 

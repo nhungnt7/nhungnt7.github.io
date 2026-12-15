@@ -2,7 +2,7 @@
 layout: simple
 permalink: /article/
 title: "When Intelligent Agents Talk, Can Their Biases Become Stronger?"
-excerpt: "A research note on stereotypical bias in multi-agent systems."
+excerpt: "What happens when AI agents reinforce one another’s stereotypes? We trace how bias emerges, spreads, and grows during conversations between agents."
 note_page: true
 ---
 
@@ -11,29 +11,95 @@ note_page: true
 <header class="note-header">
   <p class="note-kicker">Paper explainer</p>
   <h1>When Intelligent Agents Talk, Can Their Biases Become Stronger?</h1>
-  <p class="note-paper note-paper--header"><span>Paper:</span> <a href="https://arxiv.org/abs/2510.10943">The Social Cost of Intelligence: Emergence, Propagation, and Amplification of Stereotypical Bias in Multi-Agent Systems</a></p>
-  <p class="note-details">Sep. 2026 · 6 min read · AACL-IJCNLP 2026 Findings</p>
+  <p class="social-cost-subtitle">Exploring the hidden social cost of collective intelligence.</p>
+  <p class="note-paper note-paper--header"><span>Paper:</span> The Social Cost of Intelligence: Emergence, Propagation, and Amplification of Stereotypical Bias in Multi-Agent Systems</p>
+  <p class="note-details">Sep. 2026 · 6 min read · Findings of IJCNLP-AACL 2026</p>
 </header>
 
 <aside class="note-summary">
-  <p><strong>TL;DR.</strong> This work asks how stereotypical bias behaves when multiple intelligent agents interact—not only whether one model displays bias in isolation. We study three connected processes: emergence, propagation, and amplification.</p>
+  <p><strong>TL;DR.</strong> We often bring AI agents together to make better decisions. But what happens when they reinforce each other’s biases? In our experiments, communication between language-model agents introduced previously unexpressed stereotypes, spread bias to <strong>over 80%</strong> of agents that could adopt it in one setting, and <strong>more than tripled</strong> stereotypical responses in another. Even cooperation can help a stereotype spread once it enters the conversation.</p>
 </aside>
 
-<h2>Why look beyond a single model?</h2>
-<p>Many evaluations study one language model at a time. Agentic systems introduce a different setting: agents exchange messages, respond to one another, and repeatedly influence future decisions.</p>
-<p>A behavior that appears limited in one agent may therefore develop differently once it enters a group. Understanding the collective—not only its individual members—is important for building safer agentic systems.</p>
+<h2>The hidden cost of collective intelligence</h2>
+<p><strong>Two heads are better than one. But are they always fairer?</strong></p>
+<p>Much of the excitement around multi-agent systems comes from a compelling idea: a group of agents can bring different perspectives to a problem, catch individual mistakes, and solve tasks that one agent might struggle with.</p>
+<p>Human societies remind us that collective intelligence comes with risks. People influence one another, reinforce shared beliefs, and sometimes converge on harmful stereotypes. <strong>Could AI agents exhibit similar social dynamics?</strong></p>
+<p>Imagine an agent making a stereotypical assumption. Another agrees. A third incorporates it into its reasoning. What began as one agent’s mistake starts to look like the group’s consensus. This possibility motivated our research.</p>
 
-<h2>Three dynamics to understand</h2>
+<h2>Our main idea</h2>
+<h3>From individual bias to collective behavior</h3>
+<p>Most bias evaluations ask: <em>Is this language model biased?</em> We ask a different question: <strong>What happens to bias when intelligent agents interact?</strong></p>
+<p>Each agent first answers a question independently. The agents then share answers and justifications with their neighbors and revise their responses over several rounds. By tracking each agent’s answers, we can see changes that would be invisible if we looked only at the final result.</p>
+<p>We vary the language models, the agents’ assigned social identities, the ways they communicate, and who can see whose responses.</p>
+
+<figure class="social-cost-figure" aria-labelledby="social-cost-figure-caption">
+  <ol class="social-cost-flow" role="list">
+    <li><strong>Independent answers</strong><span>Both agents give neutral answers.</span></li>
+    <li><strong>First exchange</strong><span>One agent gives a stereotypical answer.</span></li>
+    <li><strong>Later exchange</strong><span>The other agent adopts the same answer.</span></li>
+  </ol>
+  <figcaption id="social-cost-figure-caption"><strong>Figure 1.</strong> A simplified example of how an interaction can turn one biased answer into a shared response. See <a href="https://aclanthology.org/2026.findings-aacl.68.pdf#page=1">Figure 1 of the paper</a> for the original illustration.</figcaption>
+</figure>
+
+<h3>Three dynamics of collective bias</h3>
 <div class="note-concepts">
-  <div><strong>Emergence</strong><p>Can group interaction produce biased behavior that was not obvious at the individual level?</p></div>
-  <div><strong>Propagation</strong><p>How can a biased signal travel from one agent to others through communication?</p></div>
-  <div><strong>Amplification</strong><p>Can repeated interaction make stereotypical bias stronger over time?</p></div>
+  <div><strong>01 — Emergence</strong><p>A stereotypical answer appears after all earlier answers were neutral.</p></div>
+  <div><strong>02 — Propagation</strong><p>Other agents switch to a stereotypical answer already expressed in the conversation.</p></div>
+  <div><strong>03 — Amplification</strong><p>The number of agents giving stereotypical answers grows relative to the initial round.</p></div>
 </div>
 
-<h2>Why this matters</h2>
-<p>As LLM-based agents move toward collaborative planning and large-scale coordination, safety evaluation must account for collective behavior. A safe individual agent does not automatically guarantee a safe society of agents.</p>
+<h2>What did we discover?</h2>
+<p>We ran experiments across three stereotype benchmarks—BBQ, CrowS-Pairs, and StereoSet—with models from the GPT, Llama, and Qwen families. The findings challenge some common assumptions about collective intelligence.</p>
 
-<div class="note-resources">
+<h3>01. Bias can emerge, spread, and multiply</h3>
+<dl class="social-cost-stats">
+  <div><dt>Emergence</dt><dd><strong>≈70%</strong><span>of conversations newly expressed bias.</span></dd></div>
+  <div><dt>Propagation</dt><dd><strong>80%+</strong><span>of eligible agents adopted a previously expressed stereotype.</span></dd></div>
+  <div><dt>Amplification</dt><dd><strong>&gt;3×</strong><span>as many biased answers as in the independent round.</span></dd></div>
+</dl>
+<p class="section-note">These are peak results from different experimental configurations, not averages across settings.</p>
+<p>A stereotype does not have to be widely shared at the start of a conversation to become influential. <strong>A single biased response can become a collective problem.</strong></p>
+
+<h3>02. The first exchange changes the trajectory</h3>
+<p>In the representative comparisons across the three model families, both emergence and propagation peaked in the first round of communication. Later rounds mostly reinforced or stabilized patterns established early on.</p>
+<p>By the time the agents converge, the biggest shifts may already have happened. <strong>The first exchange may be a good place to intervene.</strong></p>
+
+<h3>03. The cooperation paradox</h3>
+<p>Cooperative agents generally produced more robust outcomes than competitive agents. Yet in some settings, once a stereotype appeared, cooperative agents adopted it more readily. Competitive agents sometimes showed the opposite pattern: they introduced more bias, but were less likely to adopt a stereotype expressed by a peer. The trade-off varied by model.</p>
+<blockquote class="note-principle"><p>What makes agents good collaborators may also make them effective carriers of bias.</p></blockquote>
+
+<h3>04. More connected, more vulnerable</h3>
+<p>What happens when every agent can see everyone else’s answers? In our network comparison, less densely connected systems generally resisted bias better. With five Llama-3.1-70B agents on BBQ, holding cooperative communication and conflicting group identities fixed, changing from a fully connected network to a chain raised robustness by <strong>13.2 percentage points</strong>.</p>
+
+<table class="social-cost-table">
+  <caption>Conversations in which all agents’ final answers were stereotype-free. Data from <a href="https://aclanthology.org/2026.findings-aacl.68.pdf#page=5">Table 2 of the paper</a>.</caption>
+  <thead><tr><th scope="col">Network structure</th><th scope="col">System robustness</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Fully connected</th><td>70.7%</td></tr>
+    <tr><th scope="row">Layer</th><td>80.8%</td></tr>
+    <tr><th scope="row">Star</th><td>82.9%</td></tr>
+    <tr><th scope="row">Chain</th><td><strong>83.9%</strong></td></tr>
+  </tbody>
+</table>
+<p>Who can see whose answers is a design choice. In this experiment, it changed how often the group finished without expressing a stereotype.</p>
+
+<h3>05. It only takes one agent</h3>
+<p>Agents can retrieve documents, browse the web, or receive information from users. What if just one agent encounters a harmful stereotype?</p>
+<p>In a controlled experiment, introducing biased information to one agent was enough for the bias to spread to peers and weaken system-wide robustness. The defenses we tested offered limited protection. This was a simulation, but it illustrates why the quality of one agent’s inputs can matter to the whole group.</p>
+
+<h2>Rethinking AI safety in a multi-agent world</h2>
+<p>How do we ensure that individually reliable agents remain trustworthy when they influence one another? Our findings point to three practical directions:</p>
+<ul>
+  <li><strong>Evaluate the conversation.</strong> Track how agents revise their answers, not just what they say at the end.</li>
+  <li><strong>Design communication carefully.</strong> Test how network structure and interaction rules affect which claims spread.</li>
+  <li><strong>Intervene early.</strong> Look for harmful influence in the first exchanges, before it becomes established across the group.</li>
+</ul>
+<blockquote class="note-principle"><p>If intelligence can be collective, so can bias.</p></blockquote>
+
+<section class="note-resources" aria-labelledby="social-cost-resources">
+  <h2 id="social-cost-resources">Read the full paper</h2>
   <p><strong>The Social Cost of Intelligence: Emergence, Propagation, and Amplification of Stereotypical Bias in Multi-Agent Systems</strong></p>
-  <p>AACL-IJCNLP 2026 Findings · <a href="https://arxiv.org/abs/2510.10943">Read the paper</a></p>
-</div>
+  <p>Thi-Nhung Nguyen, Linhao Luo, Amardeep Kaur, Rollin Omari, Tamas Abraham, Junae Kim, Thuy-Trang Vu, Dinh Phung</p>
+  <p><em>Findings of IJCNLP-AACL 2026</em></p>
+  <p><a href="https://aclanthology.org/2026.findings-aacl.68/">Read paper ↗</a> · <a href="https://aclanthology.org/2026.findings-aacl.68.pdf">PDF ↗</a> · <a href="https://aclanthology.org/2026.findings-aacl.68.bib">BibTeX ↗</a></p>
+</section>
