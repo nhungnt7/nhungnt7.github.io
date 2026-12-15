@@ -12,7 +12,7 @@
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="{{ '/assets/css/simple.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/research-notes.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/research-notes.css' | relative_url }}{% if page.note_style_version %}?v={{ page.note_style_version }}{% endif %}">
   </head>
   <body>
     <main class="page-shell">

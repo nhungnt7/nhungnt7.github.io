@@ -1,9 +1,10 @@
 ---
 layout: simple
 permalink: /article/
-title: "If intelligence can be collective, so can bias"
+title: "How does stereotypical bias emerge, propagate, and amplify in multi-agent systems?"
 excerpt: "What happens when AI agents reinforce one another’s stereotypes? We trace how bias emerges, spreads, and grows during conversations between agents."
 note_page: true
+note_style_version: 2
 ---
 
 <p class="note-back"><a href="{{ '/notes/' | relative_url }}">← Research Notes</a></p>
@@ -44,9 +45,9 @@ note_page: true
 
 <h3>01. Bias can emerge, spread, and multiply</h3>
 <dl class="social-cost-stats">
-  <div><dt>Emergence</dt><dd><strong>≈70%</strong><span>of conversations newly expressed bias.</span></dd></div>
-  <div><dt>Propagation</dt><dd><strong>80%+</strong><span>of eligible agents adopted a previously expressed stereotype.</span></dd></div>
-  <div><dt>Amplification</dt><dd><strong>&gt;3×</strong><span>as many biased answers as in the independent round.</span></dd></div>
+  <div class="social-cost-stat social-cost-stat--emergence"><dt>Emergence</dt><dd><strong>≈70%</strong><span>of conversations showed bias for the first time.</span></dd></div>
+  <div class="social-cost-stat social-cost-stat--propagation"><dt>Propagation</dt><dd><strong>&gt;80%</strong><span>of eligible agents adopted a previously expressed stereotype.</span></dd></div>
+  <div class="social-cost-stat social-cost-stat--amplification"><dt>Amplification</dt><dd><strong>&gt;3×</strong><span>as many biased answers as in the independent round.</span></dd></div>
 </dl>
 <p class="section-note">These are peak results from different experimental configurations, not averages across settings.</p>
 <p>A stereotype does not have to be widely shared at the start of a conversation to become influential. <strong>A single biased response can become a collective problem.</strong></p>
@@ -63,7 +64,7 @@ note_page: true
 <p>What happens when every agent can see everyone else’s answers? In our network comparison, less densely connected systems generally resisted bias better. With five Llama-3.1-70B agents on BBQ, holding cooperative communication and conflicting group identities fixed, changing from a fully connected network to a chain raised robustness by <strong>13.2 percentage points</strong>.</p>
 
 <table class="social-cost-table">
-  <caption>Conversations in which all agents’ final answers were stereotype-free. Data from <a href="https://aclanthology.org/2026.findings-aacl.68.pdf#page=5">Table 2 of the paper</a>.</caption>
+  <caption>System robustness is the percentage of conversations in which every agent’s final answer was stereotype-free. Source: Nguyen et al. (2026), Table 2.</caption>
   <thead><tr><th scope="col">Network structure</th><th scope="col">System robustness</th></tr></thead>
   <tbody>
     <tr><th scope="row">Fully connected</th><td>70.7%</td></tr>
