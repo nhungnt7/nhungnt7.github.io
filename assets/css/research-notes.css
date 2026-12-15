@@ -343,12 +343,6 @@
   font-style: italic;
 }
 
-.social-cost-figure,
-.social-cost-table {
-  margin: 24px 0;
-}
-
-.social-cost-flow,
 .social-cost-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -357,12 +351,6 @@
   margin: 0 0 12px;
 }
 
-.social-cost-flow {
-  list-style: none;
-  counter-reset: social-cost-step;
-}
-
-.social-cost-flow li,
 .social-cost-stats div {
   padding: 14px;
   border: 1px solid var(--rule);
@@ -370,15 +358,6 @@
   background: #faf7f2;
 }
 
-.social-cost-flow li::before {
-  display: block;
-  color: var(--accent);
-  font-weight: 700;
-  counter-increment: social-cost-step;
-  content: counter(social-cost-step, decimal-leading-zero);
-}
-
-.social-cost-flow span,
 .social-cost-stats span {
   display: block;
   font-size: 0.94rem;
@@ -400,19 +379,16 @@
 }
 
 .social-cost-table {
+  margin: 24px 0;
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
-.social-cost-table caption,
-.social-cost-figure figcaption {
+.social-cost-table caption {
   color: var(--muted);
   font-size: 0.9rem;
   text-align: left;
-}
-
-.social-cost-table caption {
   margin-bottom: 10px;
 }
 
@@ -462,7 +438,6 @@
     grid-template-columns: 1fr;
   }
 
-  .social-cost-flow,
   .social-cost-stats {
     grid-template-columns: 1fr;
   }

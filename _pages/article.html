@@ -32,15 +32,6 @@ note_page: true
 <p>Each agent first answers a question independently. The agents then share answers and justifications with their neighbors and revise their responses over several rounds. By tracking each agent’s answers, we can see changes that would be invisible if we looked only at the final result.</p>
 <p>We vary the language models, the agents’ assigned social identities, the ways they communicate, and who can see whose responses.</p>
 
-<figure class="social-cost-figure" aria-labelledby="social-cost-figure-caption">
-  <ol class="social-cost-flow" role="list">
-    <li><strong>Independent answers</strong><span>Both agents give neutral answers.</span></li>
-    <li><strong>First exchange</strong><span>One agent gives a stereotypical answer.</span></li>
-    <li><strong>Later exchange</strong><span>The other agent adopts the same answer.</span></li>
-  </ol>
-  <figcaption id="social-cost-figure-caption"><strong>Figure 1.</strong> A simplified example of how an interaction can turn one biased answer into a shared response. See <a href="https://aclanthology.org/2026.findings-aacl.68.pdf#page=1">Figure 1 of the paper</a> for the original illustration.</figcaption>
-</figure>
-
 <h3>Three dynamics of collective bias</h3>
 <div class="note-concepts">
   <div><strong>01 — Emergence</strong><p>A stereotypical answer appears after all earlier answers were neutral.</p></div>
