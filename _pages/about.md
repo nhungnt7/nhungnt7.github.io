@@ -86,7 +86,7 @@ Before starting my PhD, I led LLM and RAG products from experimentation to deplo
     </span>
     <div class="research-note__body">
       <p class="research-note__meta"><span>Multi-agent safety</span> · Sep. 2026 · 6 min read</p>
-      <p class="research-note__title"><a href="{{ '/article/' | relative_url }}">When Intelligent Agents Talk, Can Their Biases Become Stronger?</a></p>
+      <p class="research-note__title"><a href="{{ '/article/' | relative_url }}">If intelligence can be collective, so can bias. How does stereotypical bias emerge, propagate, and amplify in multi-agent systems?</a></p>
       <p class="note-paper"><span>Paper:</span> The Social Cost of Intelligence: Emergence, Propagation, and Amplification of Stereotypical Bias in Multi-Agent Systems</p>
       <p>A short introduction to how stereotypical bias can emerge, spread, and intensify through interactions in multi-agent systems.</p>
     </div>
